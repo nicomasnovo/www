@@ -27,14 +27,43 @@
 
 ```
 ├── src/
-│   ├── assets/
+│   ├── assets/                    # Images and static files
 │   ├── components/
+│   │   ├── Home/                 # Hero & home page components
+│   │   │   ├── Astronauts.astro
+│   │   │   ├── Ball.astro
+│   │   │   ├── Description.astro
+│   │   │   ├── JobTitles.astro
+│   │   │   └── ScrollWatcher.astro
+│   │   ├── Resume/               # Experience section
+│   │   │   ├── Resume.astro
+│   │   │   └── ResumeItem.astro
+│   │   ├── Resources/            # Resource pages components
+│   │   │   ├── BackBtn.astro
+│   │   │   ├── Books.astro
+│   │   │   ├── ResourcesList.astro
+│   │   │   ├── Title.astro
+│   │   │   └── CSSCheatsheets/
+│   │   │       ├── BorderRadius.vue
+│   │   │       ├── GradientGenerator.vue
+│   │   │       └── index.astro
+│   │   ├── Medium/               # Blog integration
+│   │   │   ├── index.astro
+│   │   │   └── Post.astro
+│   │   ├── Shared/               # Reusable components
+│   │   │   ├── Follow.astro
+│   │   │   ├── GHContributions.astro
+│   │   │   ├── Header.astro
+│   │   │   ├── ImageDynamic.astro
+│   │   │   └── Name.astro
+│   │   └── Tridi.astro           # 3D scene component
 │   ├── data/
 │   ├── icons/
 │   ├── layouts/
 │   ├── lib/
 │   ├── pages/
-│   └── services/
+│   ├── services/
+│   └── utils/
 ├── public/
 ├── .wrangler/
 ├── astro.config.mjs
@@ -103,9 +132,14 @@ The website integrates with Medium through an automated GitHub Actions workflow 
 
 ## TODO list of things I still need to improve:
 
-- Better folder structure, right now componets folder is a mess.
 - Add better documentation.
 - Add more CSS cheatsheets
+- Add versioning (currently 0.0.1)
+- Add testing (Vitest for Vue components, E2E tests)
+- Improve Medium integration with more metadata
+- Add search/filter functionality for resources
+- Add dark mode toggle
+- Add analytics integration
 
 ## 🤝 Connect with me
 

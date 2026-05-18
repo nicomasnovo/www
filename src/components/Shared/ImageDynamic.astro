@@ -17,7 +17,7 @@ const images = import.meta.glob<{ default: ImageMetadata }>(
 if (images[imagePath]) {
   image = (await images[imagePath]()).default
 } else {
-  image = (await import('../assets/placeholder.jpg')).default
+  image = (await import('@/assets/placeholder.jpg')).default
 }
 ---
 
