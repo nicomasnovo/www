@@ -68,42 +68,34 @@ import Layout from '@/layouts/LayoutNoIndex.astro'
 
     if (!acceleration) return
 
+    // Each axis is `number | null` when the device cannot report it.
     const { x, y, z } = acceleration
 
-    if (x > 15 || y > 15 || z > 15) {
+    if ([x, y, z].some((axis) => axis !== null && axis > 15)) {
       spinBall()
     }
   })
 
-  if (
-    typeof DeviceMotionEvent !== 'undefined' &&
-    typeof (DeviceMotionEvent as any).requestPermission === 'function'
-  ) {
-    if (
-      typeof DeviceMotionEvent !== 'undefined' &&
-      typeof (DeviceMotionEvent as any).requestPermission === 'function'
-    ) {
-      // iOS: Request permission
-      DeviceMotionEvent.requestPermission()
-        .then((response) => {
-          console.log('aaa')
-          if (response === 'granted') {
-            console.log('Motion permission granted!')
-          } else {
-            console.log('Motion permission denied.')
-            alert('You need to enable motion data to use the Magic 8-Ball!')
-          }
-        })
-        .catch((err) => {
-          console.error('Error requesting motion permission:', err)
-          alert('Motion permission could not be requested.')
-        })
-    } else {
-      // Non-iOS or unsupported browser
-      console.log(
-        'DeviceMotionEvent permission request not required or not supported.'
-      )
-    }
+  // `requestPermission` is iOS-only and missing from the DOM typings.
+  type MotionPermissionAPI = {
+    requestPermission?: () => Promise<PermissionState>
+  }
+  const motionEvent = DeviceMotionEvent as unknown as
+    | MotionPermissionAPI
+    | undefined
+
+  if (typeof motionEvent?.requestPermission === 'function') {
+    motionEvent
+      .requestPermission()
+      .then((response) => {
+        if (response !== 'granted') {
+          alert('You need to enable motion data to use the Magic 8-Ball!')
+        }
+      })
+      .catch((err) => {
+        console.error('Error requesting motion permission:', err)
+        alert('Motion permission could not be requested.')
+      })
   }
 </script>
 <style>

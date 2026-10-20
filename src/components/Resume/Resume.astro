@@ -44,7 +44,7 @@ const sectionClass = getThemeClass({ colors, base })
     <div class='relative'>
       <div class='absolute left-[-200px] parallax-element flex items-center'>
         <span
-          class='mt-2 bg-slate-600 text-white text-sm font-medium me-2 px-2.5 py-0.5 rounded ms-3'
+          class='mt-2 bg-slate-600 text-white text-sm font-medium me-2 px-2.5 py-0.5 rounded-sm ms-3'
           >Yo estoy acá</span
         >
         <Image src={hand} alt='hand' width={40} />
@@ -61,11 +61,12 @@ const sectionClass = getThemeClass({ colors, base })
                   country={item.country}
                   current={item.current}
                 />
-                {item?.positions?.map((item) => (
+                {item?.positions?.map((position) => (
                   <ResumeItem
-                    title={item.title}
-                    description={item.description}
-                    date={item.date}
+                    title={position.title}
+                    // Not every entry in `resume.json` has a description.
+                    description={'description' in position ? position.description : undefined}
+                    date={position.date}
                   />
                 ))}
               </li>

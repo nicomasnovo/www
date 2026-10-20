@@ -158,6 +158,6 @@ function init() {
   }
   animate()
 }
-document.addEventListener('astro:page-load', (e) => {
+document.addEventListener('astro:page-load', () => {
   init()
 })

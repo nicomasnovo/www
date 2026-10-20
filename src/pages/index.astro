@@ -2,9 +2,7 @@
 import Resume from '@/components/Resume/Resume.astro'
 import Layout from '@/layouts/Layout.astro'
 import Ball from '@/components/Home/Ball.astro'
-import Name from '@/components/Shared/Name.astro'
 import Follow from '@/components/Shared/Follow.astro'
-import Description from '@/components/Home/Description.astro'
 import GHContributions from '@/components/Shared/GHContributions.astro'
 import Medium from '@/components/Medium/index.astro'
 import { getThemeClass } from '@/utils/theme'
@@ -22,7 +20,7 @@ const colors = [
 ]
 
 const base =
-  'text-gray-900 text-white bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] min-h-dvh relative'
+  'text-gray-900 text-white bg-radial-[at_bottom] min-h-dvh relative'
 
 const sectionClass = getThemeClass({ colors, base })
 ---

@@ -76,7 +76,7 @@ const { pathname } = Astro.url
     })
   }
 
-  document.addEventListener('astro:page-load', (e) => {
+  document.addEventListener('astro:page-load', () => {
     if (pathname !== '/resources') {
       setTimeout(highlightText, 1000)
     }

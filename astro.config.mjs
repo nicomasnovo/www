@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config'
 import cloudflare from '@astrojs/cloudflare'
 import vue from '@astrojs/vue'
+import tailwindcss from '@tailwindcss/vite'
 
 // https://astro.build/config
 export default defineConfig({
@@ -21,8 +22,8 @@ export default defineConfig({
     prerenderEnvironment: 'node'
   }),
   vite: {
-    css: {
-      postcss: './postcss.config.js'
-    }
+    // Tailwind CSS 4 is configured from `src/styles/global.css` (`@theme`),
+    // so the Vite plugin replaces the whole PostCSS pipeline.
+    plugins: [tailwindcss()]
   }
 })

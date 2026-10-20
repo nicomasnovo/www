@@ -114,23 +114,29 @@ const directionMap = {
   'to-bl': 'to bottom left'
 }
 
-const gradientStyle = computed(() => {
-  if (gradientType.value === 'linear') {
-    return `linear-gradient(${directionMap[direction.value]}, ${color1.value}, ${color2.value})`
-  } else if (gradientType.value === 'radial') {
-    return `radial-gradient(circle, ${color1.value}, ${color2.value})`
-  }
-})
+const gradientStyle = computed(() =>
+  gradientType.value === 'radial'
+    ? `radial-gradient(circle, ${color1.value}, ${color2.value})`
+    : `linear-gradient(${directionMap[direction.value]}, ${color1.value}, ${color2.value})`
+)
+
+// Built by concatenation on purpose: a full class name spelled out as a literal
+// here would be picked up by Tailwind's source scanner, which would then emit
+// CSS for a class containing `${...}`.
+const utility = (...parts) => parts.join('-')
 
 const tailwindClass = computed(() => {
-  const fromColor = color1.value.replace('#', '')
-  const toColor = color2.value.replace('#', '')
+  const colors = [
+    utility('from', `[${color1.value}]`),
+    utility('to', `[${color2.value}]`)
+  ]
 
-  if (gradientType.value === 'linear') {
-    return `bg-gradient-${direction.value} from-[#${fromColor}] to-[#${toColor}]`
-  } else if (gradientType.value === 'radial') {
-    return `bg-gradient-radial from-[#${fromColor}] to-[#${toColor}]`
-  }
+  const background =
+    gradientType.value === 'radial'
+      ? utility('bg', 'radial')
+      : utility('bg', 'linear', direction.value)
+
+  return [background, ...colors].join(' ')
 })
 </script>
 

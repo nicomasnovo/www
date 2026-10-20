@@ -1,0 +1,7 @@
+dist/
+.astro/
+.wrangler/
+.claude/
+package-lock.json
+src/data/
+public/
