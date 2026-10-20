@@ -20,22 +20,10 @@ const sectionClass = getThemeClass({ colors, base })
 ---
 
 <section class={sectionClass} id='resume'>
-  <div
-    class='md:w-[40em] blur-[300px] top-20 h-72 rounded-full bg-purple-800 absolute pointer-events-none select-none left-20'
-  >
-  </div>
-  <div
-    class='md:w-[80em] blur-[300px] h-40 rounded-full bg-indigo-500 absolute pointer-events-none select-none top-1/4 right-0'
-  >
-  </div>
-  <div
-    class='md:w-[40em] blur-[300px] top-2/4 h-72 rounded-full bg-indigo-800 absolute pointer-events-none select-none'
-  >
-  </div>
-  <div
-    class='md:w-[80em] blur-[300px] h-72 rounded-full bg-purple-900 absolute pointer-events-none select-none bottom-64 right-0'
-  >
-  </div>
+  <div class='md:w-[40em] blur-[300px] top-20 h-72 rounded-full bg-purple-800 absolute pointer-events-none select-none left-20'></div>
+  <div class='md:w-[80em] blur-[300px] h-40 rounded-full bg-indigo-500 absolute pointer-events-none select-none top-1/4 right-0'></div>
+  <div class='md:w-[40em] blur-[300px] top-2/4 h-72 rounded-full bg-indigo-800 absolute pointer-events-none select-none'></div>
+  <div class='md:w-[80em] blur-[300px] h-72 rounded-full bg-purple-900 absolute pointer-events-none select-none bottom-64 right-0'></div>
 
   <div class='max-w-3xl mx-auto'>
     <h2 class='text-2xl ml-[-12px] mb-10 text-white'>
@@ -43,36 +31,35 @@ const sectionClass = getThemeClass({ colors, base })
     </h2>
     <div class='relative'>
       <div class='absolute left-[-200px] parallax-element flex items-center'>
-        <span
-          class='mt-2 bg-slate-600 text-white text-sm font-medium me-2 px-2.5 py-0.5 rounded-sm ms-3'
-          >Yo estoy acá</span
-        >
+        <span class='mt-2 bg-slate-600 text-white text-sm font-medium me-2 px-2.5 py-0.5 rounded-sm ms-3'>
+          Yo estoy acá
+        </span>
         <Image src={hand} alt='hand' width={40} />
       </div>
       <ol class='border-s border-gray-700'>
-        {
-          resume.map((item) => {
-            return (
-              <li class='mb-14 ms-12'>
+        {resume.map((item) => {
+          return (
+            <li class='mb-14 ms-12'>
+              <ResumeItem
+                title={item.company}
+                img={item.img}
+                date={item.date}
+                country={item.country}
+                current={item.current}
+              />
+              {item?.positions?.map((position) => (
                 <ResumeItem
-                  title={item.company}
-                  img={item.img}
-                  date={item.date}
-                  country={item.country}
-                  current={item.current}
+                  title={position.title}
+                  // Not every entry in `resume.json` has a description.
+                  description={
+                    'description' in position ? position.description : undefined
+                  }
+                  date={position.date}
                 />
-                {item?.positions?.map((position) => (
-                  <ResumeItem
-                    title={position.title}
-                    // Not every entry in `resume.json` has a description.
-                    description={'description' in position ? position.description : undefined}
-                    date={position.date}
-                  />
-                ))}
-              </li>
-            )
-          })
-        }
+              ))}
+            </li>
+          )
+        })}
       </ol>
     </div>
   </div>

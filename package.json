@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "lint": "prettier --write  \"**/*.{js,jsx,ts,tsx,md,mdx,astro}\" && eslint --fix \"src/**/*.{js,ts,jsx,tsx,astro}\""
+    "lint": "prettier --write \"**/*.{js,cjs,mjs,ts,md,astro,vue,css,json,yml}\" && eslint --fix ."
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.1",

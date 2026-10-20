@@ -101,24 +101,22 @@ const bodyClass = getThemeClass({ colors, base: baseHTML })
     {basic ? null : <ScrollWatcher />}
     {basic ? null : <Header />}
     <slot />
-    {
-      basic ? null : (
-        <footer class='text-center text-gray-400'>
-          <ul class='p-10 max-w-3xl m-auto list-none gap-2 flex flex-col md:flex-row justify-center bg-radial-[at_bottom] to-transparent from-[#161150] to-80% pb-24 md:pb-10'>
-            <li>Made with Astro, Tailwind</li>
-            <li>
-              ( love ♡ and lots of{' '}
-              <a href='/space' rel='nofollow'>
-                stars
-              </a>{' '}
-              ☆ )
-            </li>
-            <li class='hidden md:visible'>-</li>
-            <li>© 2024 Nico Masnovo</li>
-          </ul>
-        </footer>
-      )
-    }
+    {basic ? null : (
+      <footer class='text-center text-gray-400'>
+        <ul class='p-10 max-w-3xl m-auto list-none gap-2 flex flex-col md:flex-row justify-center bg-radial-[at_bottom] to-transparent from-[#161150] to-80% pb-24 md:pb-10'>
+          <li>Made with Astro, Tailwind</li>
+          <li>
+            ( love ♡ and lots of{' '}
+            <a href='/space' rel='nofollow'>
+              stars
+            </a>{' '}
+            ☆ )
+          </li>
+          <li class='hidden md:visible'>-</li>
+          <li>© 2024 Nico Masnovo</li>
+        </ul>
+      </footer>
+    )}
   </body>
 </html>
 

@@ -9,8 +9,8 @@ export const GET: APIRoute = async ({ url }) => {
 
   try {
     if (company) {
-      const filtered = resumeData.find(
-        (c) => c.company.toLowerCase().includes(company.toLowerCase())
+      const filtered = resumeData.find((c) =>
+        c.company.toLowerCase().includes(company.toLowerCase())
       )
       if (!filtered) {
         return new Response(
