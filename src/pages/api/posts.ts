@@ -1,6 +1,9 @@
 import type { APIRoute } from 'astro'
 import postsData from '@/data/posts-list.json'
 
+// Reads query parameters, so it must run on demand.
+export const prerender = false
+
 export const GET: APIRoute = async ({ url }) => {
   const limit = url.searchParams.get('limit')
   const offset = url.searchParams.get('offset')

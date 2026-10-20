@@ -4,6 +4,9 @@ import resourcesData from '@/data/resources.json'
 import resumeData from '@/data/resume.json'
 import postsData from '@/data/posts-list.json'
 
+// Reads query parameters, so it must run on demand.
+export const prerender = false
+
 export const GET: APIRoute = async ({ url }) => {
   const type = url.searchParams.get('type')
 

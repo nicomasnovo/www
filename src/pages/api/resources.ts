@@ -1,6 +1,9 @@
 import type { APIRoute } from 'astro'
 import resourcesData from '@/data/resources.json'
 
+// Reads query parameters, so it must run on demand.
+export const prerender = false
+
 export const GET: APIRoute = async ({ url }) => {
   const category = url.searchParams.get('category')
   const search = url.searchParams.get('search')?.toLowerCase()

@@ -5,14 +5,20 @@ import vue from '@astrojs/vue'
 
 // https://astro.build/config
 export default defineConfig({
-  output: 'server',
+  // Every page is built from JSON checked into the repo, so pages are
+  // prerendered. Only `src/pages/api/*` opts out via `export const prerender = false`,
+  // because those endpoints read query parameters.
+  output: 'static',
   // HTML/CSS/JS compression is handled by Cloudflare at the edge (Brotli/gzip),
   // and images are optimised by `astro:assets`.
   integrations: [vue()],
   adapter: cloudflare({
-    platformProxy: {
-      enabled: true
-    }
+    // Transform images at build time with sharp and serve them as static
+    // assets, instead of the default `cloudflare-binding` (billable Cloudflare
+    // Images transformations on every request).
+    imageService: 'compile',
+    // sharp cannot run inside workerd, so prerender in Node.
+    prerenderEnvironment: 'node'
   }),
   vite: {
     css: {
