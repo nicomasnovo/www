@@ -1,20 +1,8 @@
 ---
 import Post from '@/components/Medium/Post.astro'
 import { getPosts } from '@/services/getPosts'
-import { getThemeClass } from '@/utils/theme'
-
-const colors = [
-  'from-[#2e409a] to-[#050133]',
-  'from-[#2C5364] to-[#000000]',
-  'from-[#621e19] to-[#0d1f26]',
-  'from-[#7e3a63] to-[#050133]',
-  'from-[#2a5554] to-[#06070c]',
-  'from-[#5a0715] to-[#240b36]',
-  'from-[#440104] to-[#061161]'
-]
-const base = 'px-4 py-20 mb-12 text-gray-200 bg-radial-[at_top]'
-
-const sectionClass = getThemeClass({ colors, base })
+const sectionClass =
+  'px-4 py-20 mb-12 text-gray-200 bg-radial-[at_top] from-theme-accent to-theme-deep'
 
 const posts = await getPosts()
 const showViewMore = posts.length > 5

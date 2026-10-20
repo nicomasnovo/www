@@ -5,23 +5,11 @@ import Ball from '@/components/Home/Ball.astro'
 import Follow from '@/components/Shared/Follow.astro'
 import GHContributions from '@/components/Shared/GHContributions.astro'
 import Medium from '@/components/Medium/index.astro'
-import { getThemeClass } from '@/utils/theme'
 import Astronauts from '@/components/Home/Astronauts.astro'
 import JobTitles from '@/components/Home/JobTitles.astro'
 
-const colors = [
-  'from-[#2e409a] to-[#050133]',
-  'from-[#2C5364] to-[#000000]',
-  'from-[#621e19] to-[#0d1f26]',
-  'from-[#7e3a63] to-[#050133]',
-  'from-[#2a5554] to-[#06070c]',
-  'from-[#5a0715] to-[#240b36]',
-  'from-[#440104] to-[#061161]'
-]
-
-const base = 'text-gray-900 text-white bg-radial-[at_bottom] min-h-dvh relative'
-
-const sectionClass = getThemeClass({ colors, base })
+const sectionClass =
+  'text-white bg-radial-[at_bottom] from-theme-accent to-theme-deep min-h-dvh relative'
 ---
 
 <Layout>

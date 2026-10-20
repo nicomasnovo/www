@@ -1,20 +1,24 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
-// import { _day } from '@/utils/theme'
-function init() {
-  const colorByDay = () => {
-    const day = new Date().getDay()
-    // const day = _day
-    const colors = [
-      0x2e409a, 0x2c5364, 0x621e19, 0x7e3a63, 0x2a5554, 0x5a0715, 0x780206
-    ]
+/**
+ * Palette of the day, read from the custom properties `src/styles/global.css`
+ * sets on <html data-day>, so the scene lights match the gradient behind it.
+ * @returns {[THREE.Color, THREE.Color]} accent and deep colors
+ */
+function colorByDay() {
+  const style = getComputedStyle(document.documentElement)
+  const read = (name, fallback) =>
+    new THREE.Color(style.getPropertyValue(name).trim() || fallback)
 
-    const secColors = [
-      0x5a0715, 0x0d1f26, 0x0d1f26, 0x050133, 0x06070c, 0x240b36, 0x061161
-    ]
-    return [colors[day], secColors[day]]
-  }
+  return [
+    read('--color-theme-accent', '#2e409a'),
+    read('--color-theme-deep', '#050133')
+  ]
+}
+
+function init() {
+  const [mainColor, secColor] = colorByDay()
 
   const canvas = document.getElementById('letter-canvas')
   const scene = new THREE.Scene()
@@ -33,7 +37,7 @@ function init() {
     alpha: true
   })
 
-  renderer.setClearColor(colorByDay()[1], 0)
+  renderer.setClearColor(secColor, 0)
   renderer.setSize(window.innerWidth, window.innerHeight)
 
   const loader = new GLTFLoader()
@@ -78,8 +82,6 @@ function init() {
     scene.add(light)
     return light
   }
-
-  const [mainColor, secColor] = colorByDay()
 
   createSpotLight(mainColor, [0, 2, 2], Math.PI / 2, 1)
   createSpotLight(secColor, [0, 2, 1], Math.PI / 3, 0)
