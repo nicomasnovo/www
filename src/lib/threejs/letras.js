@@ -79,7 +79,7 @@ function animate() {
 
 animate()
 
-canvas.onclick = function (e) {
+canvas.onclick = function () {
   window.location.href = '/'
 }
 
@@ -110,7 +110,7 @@ canvas.addEventListener('mouseenter', () => {
     'mouseleave',
     () => {
       hoverPopup.remove()
-      hoverArea.removeEventListener('mousemove', updatePosition)
+      canvas.removeEventListener('mousemove', updatePosition)
     },
     { once: true }
   )

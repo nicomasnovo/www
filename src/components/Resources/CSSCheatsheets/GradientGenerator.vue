@@ -6,10 +6,13 @@
       <!-- Gradient Controls -->
       <div>
         <!-- Gradient Type -->
-        <label class="block mb-2 text-sm font-medium text-gray-700"
+        <label
+          :for="`${uid}-type`"
+          class="block mb-2 text-sm font-medium text-gray-700"
           >Gradient Type</label
         >
         <select
+          :id="`${uid}-type`"
           v-model="gradientType"
           class="w-full h-10 border border-gray-300 rounded-md px-2"
         >
@@ -18,20 +21,26 @@
         </select>
 
         <!-- First Color -->
-        <label class="block mt-4 mb-2 text-sm font-medium text-gray-700"
+        <label
+          :for="`${uid}-color1`"
+          class="block mt-4 mb-2 text-sm font-medium text-gray-700"
           >Color 1</label
         >
         <input
+          :id="`${uid}-color1`"
           type="color"
           v-model="color1"
           class="w-full h-10 border border-gray-300 rounded-md"
         />
 
         <!-- Second Color -->
-        <label class="block mt-4 mb-2 text-sm font-medium text-gray-700"
+        <label
+          :for="`${uid}-color2`"
+          class="block mt-4 mb-2 text-sm font-medium text-gray-700"
           >Color 2</label
         >
         <input
+          :id="`${uid}-color2`"
           type="color"
           v-model="color2"
           class="w-full h-10 border border-gray-300 rounded-md"
@@ -40,11 +49,13 @@
         <!-- Direction (for linear gradients only) -->
         <label
           v-if="gradientType === 'linear'"
+          :for="`${uid}-direction`"
           class="block mt-4 mb-2 text-sm font-medium text-gray-700"
           >Direction</label
         >
         <select
           v-if="gradientType === 'linear'"
+          :id="`${uid}-direction`"
           v-model="direction"
           class="w-full h-10 border border-gray-300 rounded-md px-2"
         >
@@ -61,10 +72,15 @@
 
       <!-- Live Preview -->
       <div>
-        <label class="block mb-2 text-sm font-medium text-gray-700">
+        <span
+          :id="`${uid}-preview`"
+          class="block mb-2 text-sm font-medium text-gray-700"
+        >
           Gradient Preview
-        </label>
+        </span>
         <div
+          role="img"
+          :aria-labelledby="`${uid}-preview`"
           class="w-32 h-32 mx-auto border border-gray-300 rounded-lg"
           :style="{ background: gradientStyle }"
         ></div>
@@ -72,20 +88,33 @@
 
       <!-- CSS Code Output -->
       <div>
-        <label class="block mb-2 text-sm font-medium text-gray-700"
-          >CSS Code</label
+        <span
+          :id="`${uid}-css`"
+          class="block mb-2 text-sm font-medium text-gray-700"
+          >CSS Code</span
         >
-        <div class="mt-4 p-4 bg-white border border-gray-300 rounded-lg">
+        <div
+          role="group"
+          :aria-labelledby="`${uid}-css`"
+          class="mt-4 p-4 bg-white border border-gray-300 rounded-lg"
+        >
           <code class="block bg-gray-100 p-2 rounded-md text-sm">
             background: {{ gradientStyle }};
           </code>
         </div>
 
         <!-- Tailwind Class -->
-        <label class="block mt-4 mb-2 text-sm font-medium text-gray-700">
+        <span
+          :id="`${uid}-tailwind`"
+          class="block mt-4 mb-2 text-sm font-medium text-gray-700"
+        >
           Tailwind Class
-        </label>
-        <div class="mt-4 p-4 bg-white border border-gray-300 rounded-lg">
+        </span>
+        <div
+          role="group"
+          :aria-labelledby="`${uid}-tailwind`"
+          class="mt-4 p-4 bg-white border border-gray-300 rounded-lg"
+        >
           <code class="block bg-gray-100 p-2 rounded-md text-sm">
             {{ tailwindClass }}
           </code>
@@ -96,7 +125,10 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, useId } from 'vue'
+
+// Prefix for the label/control ids, unique per instance.
+const uid = useId()
 
 const gradientType = ref('linear')
 const color1 = ref('#352d8b')
@@ -114,23 +146,29 @@ const directionMap = {
   'to-bl': 'to bottom left'
 }
 
-const gradientStyle = computed(() => {
-  if (gradientType.value === 'linear') {
-    return `linear-gradient(${directionMap[direction.value]}, ${color1.value}, ${color2.value})`
-  } else if (gradientType.value === 'radial') {
-    return `radial-gradient(circle, ${color1.value}, ${color2.value})`
-  }
-})
+const gradientStyle = computed(() =>
+  gradientType.value === 'radial'
+    ? `radial-gradient(circle, ${color1.value}, ${color2.value})`
+    : `linear-gradient(${directionMap[direction.value]}, ${color1.value}, ${color2.value})`
+)
+
+// Built by concatenation on purpose: a full class name spelled out as a literal
+// here would be picked up by Tailwind's source scanner, which would then emit
+// CSS for a class containing `${...}`.
+const utility = (...parts) => parts.join('-')
 
 const tailwindClass = computed(() => {
-  const fromColor = color1.value.replace('#', '')
-  const toColor = color2.value.replace('#', '')
+  const colors = [
+    utility('from', `[${color1.value}]`),
+    utility('to', `[${color2.value}]`)
+  ]
 
-  if (gradientType.value === 'linear') {
-    return `bg-gradient-${direction.value} from-[#${fromColor}] to-[#${toColor}]`
-  } else if (gradientType.value === 'radial') {
-    return `bg-gradient-radial from-[#${fromColor}] to-[#${toColor}]`
-  }
+  const background =
+    gradientType.value === 'radial'
+      ? utility('bg', 'radial')
+      : utility('bg', 'linear', direction.value)
+
+  return [background, ...colors].join(' ')
 })
 </script>
 

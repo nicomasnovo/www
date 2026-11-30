@@ -3,6 +3,21 @@ import path from 'path'
 import { Readable } from 'stream'
 import { finished } from 'stream/promises'
 
+/**
+ * Medium slugs come percent-encoded (`teor%C3%ADa`). Used as-is in a file name,
+ * the dev server decodes the URL and looks for `teoría`, so the image 404s.
+ * Decode, strip the accents and keep only `[a-z0-9-]`.
+ */
+function asciiSlug(slug) {
+  return decodeURIComponent(slug)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
 async function downloadImage(url, filepath) {
   if (!url) return ''
 
@@ -21,6 +36,12 @@ async function downloadImage(url, filepath) {
     console.error(`Error downloading image from ${url}:`, error)
     return ''
   }
+}
+
+/** The posts saved by the previous run, or none on the first one. */
+function readSavedPosts(file) {
+  if (!fs.existsSync(file)) return []
+  return JSON.parse(fs.readFileSync(file, 'utf8'))
 }
 
 async function ensureDir(dir) {
@@ -51,7 +72,13 @@ async function fetchPosts() {
     await ensureDir(dataDir)
     await ensureDir(imagesDir)
 
-    let filesList = []
+    // The RSS feed only carries the latest 10 posts. Start from the posts
+    // already saved, keyed by link, so older ones are kept instead of being
+    // dropped every time a new post pushes them out of the feed.
+    const postsFile = path.join(dataDir, 'posts-list.json')
+    const postsByLink = new Map(
+      readSavedPosts(postsFile).map((post) => [post.link, post])
+    )
 
     for (const post of data.items) {
       // Extract image from content
@@ -77,7 +104,7 @@ async function fetchPosts() {
         )
       }
 
-      const slug = cleanLink().split('/').pop()
+      const slug = asciiSlug(cleanLink().split('/').pop())
 
       // Download and save image if available
       let imagePath = ''
@@ -91,6 +118,10 @@ async function fetchPosts() {
         }
       }
 
+      const link = cleanLink()
+      // A failed download must not wipe the image a saved post already has.
+      if (!imagePath) imagePath = postsByLink.get(link)?.image ?? ''
+
       const postData = {
         title: post.title,
         date: new Date(post.pubDate).toLocaleDateString('en-US', {
@@ -99,22 +130,21 @@ async function fetchPosts() {
           day: 'numeric'
         }),
         tags: post.categories || [],
-        link: cleanLink(),
+        link,
         content: cleanContent.slice(0, 150) + '...',
         image: imagePath
       }
 
-      filesList.push(postData)
+      postsByLink.set(link, postData)
     }
 
     // Sort posts by date (newest first)
-    filesList.sort((a, b) => new Date(b.date) - new Date(a.date))
+    const filesList = [...postsByLink.values()].sort(
+      (a, b) => new Date(b.date) - new Date(a.date)
+    )
 
     // Save posts list JSON
-    fs.writeFileSync(
-      path.join(dataDir, 'posts-list.json'),
-      JSON.stringify(filesList, null, 2)
-    )
+    fs.writeFileSync(postsFile, JSON.stringify(filesList, null, 2) + '\n')
 
     console.log('Successfully created JSON file and downloaded images')
   } catch (error) {

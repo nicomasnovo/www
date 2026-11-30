@@ -9,13 +9,13 @@ export interface Post {
   image?: string
 }
 
+/**
+ * The posts, newest first. The list is copied before sorting because
+ * `postsList` is the module object of the imported JSON: sorting it in place
+ * would reorder it for every other importer.
+ */
 export async function getPosts(): Promise<Post[]> {
-  try {
-    return postsList.sort(
-      (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-    )
-  } catch (error) {
-    console.error('Error loading posts:', error)
-    return []
-  }
+  return [...postsList].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  )
 }

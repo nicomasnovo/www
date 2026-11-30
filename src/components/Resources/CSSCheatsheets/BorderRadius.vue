@@ -86,8 +86,8 @@ const maxRadius = 100 // Maximum value for the slider
 // Tailwind predefined radius mapping
 const tailwindSizes = [
   { size: 0, class: 'rounded-none' },
-  { size: 2, class: 'rounded-sm' },
-  { size: 4, class: 'rounded' },
+  { size: 2, class: 'rounded-xs' },
+  { size: 4, class: 'rounded-sm' },
   { size: 8, class: 'rounded-md' },
   { size: 16, class: 'rounded-lg' },
   { size: 24, class: 'rounded-xl' },
@@ -111,6 +111,9 @@ const tailwindClass = computed(() => {
 <style>
 /* Additional styling for the range slider */
 input[type='range']::-webkit-slider-thumb {
+  /* Written out because autoprefixer is gone with Tailwind CSS 4; Safari
+     only accepts the unprefixed property from 15.4 on. */
+  -webkit-appearance: none;
   appearance: none;
   width: 20px;
   height: 20px;

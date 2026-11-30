@@ -1,6 +1,62 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  /* Loaded from Google Fonts in the layout's <head>. */
+  --font-nunito: 'Nunito', sans-serif;
+
+  /*
+    Palette of the day. `theme-surface` paints the page and the resume
+    section; `theme-accent` and `theme-deep` are the two stops of the radial
+    gradients behind the hero and the posts list.
+
+    These are Sunday's values and the fallback when JavaScript is off; the
+    other six days override the same custom properties below.
+  */
+  --color-theme-surface: #050133;
+  --color-theme-accent: #2e409a;
+  --color-theme-deep: #050133;
+}
+
+/*
+  `data-day` holds `Date#getDay()` and is set by the inline script in the
+  layout, so the palette follows the visitor's local date instead of being
+  frozen at build time.
+*/
+html[data-day='1'] {
+  --color-theme-surface: #0d1a1f;
+  --color-theme-accent: #2c5364;
+  --color-theme-deep: #000000;
+}
+
+html[data-day='2'] {
+  --color-theme-surface: #0d1f26;
+  --color-theme-accent: #621e19;
+  --color-theme-deep: #0d1f26;
+}
+
+html[data-day='3'] {
+  --color-theme-surface: #050133;
+  --color-theme-accent: #7e3a63;
+  --color-theme-deep: #050133;
+}
+
+html[data-day='4'] {
+  --color-theme-surface: #06070c;
+  --color-theme-accent: #2a5554;
+  --color-theme-deep: #06070c;
+}
+
+html[data-day='5'] {
+  --color-theme-surface: #240b36;
+  --color-theme-accent: #5a0715;
+  --color-theme-deep: #240b36;
+}
+
+html[data-day='6'] {
+  --color-theme-surface: #050133;
+  --color-theme-accent: #440104;
+  --color-theme-deep: #061161;
+}
 
 @layer base {
   html {

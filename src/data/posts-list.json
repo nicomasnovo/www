@@ -7,7 +7,7 @@
     ],
     "link": "https://blog.nicomasnovo.com/la-teor%C3%ADa-de-peter-los-jefes-incompetentes-y-los-techos-que-no-siempre-se-ven-f10a47ad6bf2",
     "content": "Hace poco escuché por primera vez del “Principio de Peter”. Me llamó la atención porque lo mencionaban en el contexto de liderazgo y crecimiento profe...",
-    "image": "/posts/images/la-teor%C3%ADa-de-peter-los-jefes-incompetentes-y-los-techos-que-no-siempre-se-ven-f10a47ad6bf2.jpg"
+    "image": "/posts/images/la-teoria-de-peter-los-jefes-incompetentes-y-los-techos-que-no-siempre-se-ven-f10a47ad6bf2.jpg"
   },
   {
     "title": "Build vs Buy: Decidir bien, no solo rápido",
@@ -20,7 +20,7 @@
     ],
     "link": "https://blog.nicomasnovo.com/build-vs-buy-decidir-bien-no-solo-r%C3%A1pido-2b141d112799",
     "content": "Todos los que trabajamos liderando equipos de tecnología nos enfrentamos, tarde o temprano, al dilema eterno:¿Construimos esto nosotros o lo compramos...",
-    "image": "/posts/images/build-vs-buy-decidir-bien-no-solo-r%C3%A1pido-2b141d112799.jpg"
+    "image": "/posts/images/build-vs-buy-decidir-bien-no-solo-rapido-2b141d112799.jpg"
   },
   {
     "title": "El Síndrome del “Todo con IA”: ¿Innovación o Fiebre del Oro?",
@@ -33,7 +33,7 @@
     ],
     "link": "https://blog.nicomasnovo.com/el-s%C3%ADndrome-del-todo-con-ia-innovaci%C3%B3n-o-fiebre-del-oro-72559f469a4e",
     "content": "Últimamente, pareciera que si una solución no tiene “IA” en su descripción, simplemente no vale la pena construirla. Y ojo, no estoy en contra de la i...",
-    "image": "/posts/images/el-s%C3%ADndrome-del-todo-con-ia-innovaci%C3%B3n-o-fiebre-del-oro-72559f469a4e.jpg"
+    "image": "/posts/images/el-sindrome-del-todo-con-ia-innovacion-o-fiebre-del-oro-72559f469a4e.jpg"
   },
   {
     "title": "Tus equipos son “Elite” en DORA, pero los objetivos de Negocio no se cumplen.",
@@ -58,7 +58,7 @@
     ],
     "link": "https://blog.nicomasnovo.com/story-points-la-m%C3%A9trica-que-est%C3%A1-frenando-a-tu-empresa-396730a3627a",
     "content": "En el mundo del desarrollo ágil, los story points se han convertido en un estándar de facto para la estimación de esfuerzo. Sin embargo, después de añ...",
-    "image": "/posts/images/story-points-la-m%C3%A9trica-que-est%C3%A1-frenando-a-tu-empresa-396730a3627a.png"
+    "image": "/posts/images/story-points-la-metrica-que-esta-frenando-a-tu-empresa-396730a3627a.png"
   },
   {
     "title": "La IA en la atención al cliente: Transformando las experiencias de servicio",
@@ -71,7 +71,7 @@
     ],
     "link": "https://blog.nicomasnovo.com/la-ia-en-la-atenci%C3%B3n-al-cliente-transformando-las-experiencias-de-servicio-2f0cbf16b6ff",
     "content": "¿Sabés qué está pasando con la atención al cliente últimamente? La inteligencia artificial está cambiando todo el panorama. Lo que antes requería gran...",
-    "image": "/posts/images/la-ia-en-la-atenci%C3%B3n-al-cliente-transformando-las-experiencias-de-servicio-2f0cbf16b6ff.png"
+    "image": "/posts/images/la-ia-en-la-atencion-al-cliente-transformando-las-experiencias-de-servicio-2f0cbf16b6ff.png"
   },
   {
     "title": "Crossfit Mental: cómo mantener tu cerebro en forma",
@@ -84,7 +84,7 @@
     ],
     "link": "https://blog.nicomasnovo.com/crossfit-mental-c%C3%B3mo-mantener-tu-cerebro-en-forma-928cf5ccfe39",
     "content": "¿Cuántas veces dijiste “debería leer más” o “tendría que aprender algo nuevo”? ¿Y cuántas de esas intenciones quedaron en la nada misma? Dale, seamos ...",
-    "image": "/posts/images/crossfit-mental-c%C3%B3mo-mantener-tu-cerebro-en-forma-928cf5ccfe39.jpeg"
+    "image": "/posts/images/crossfit-mental-como-mantener-tu-cerebro-en-forma-928cf5ccfe39.jpeg"
   },
   {
     "title": "Del “Me Parece” al “Datos Muestran”: la magia del Discovery en el Mundo Lean",
@@ -110,7 +110,7 @@
     ],
     "link": "https://blog.nicomasnovo.com/contratando-desarrolladores-m%C3%A1s-all%C3%A1-del-c%C3%B3digo-e0b00005eeee",
     "content": "Como manager de ingeniería, siempre me causa gracia cuando veo ofertas de trabajo pidiendo “ninja del código” o “rockstar developer”. ¿En serio? realm...",
-    "image": "/posts/images/contratando-desarrolladores-m%C3%A1s-all%C3%A1-del-c%C3%B3digo-e0b00005eeee.jpeg"
+    "image": "/posts/images/contratando-desarrolladores-mas-alla-del-codigo-e0b00005eeee.jpeg"
   },
   {
     "title": "Mide lo que importa: Cómo los OKRs pueden transformar tu trabajo (y tu vida)",
@@ -121,6 +121,114 @@
     ],
     "link": "https://blog.nicomasnovo.com/mide-lo-que-importa-c%C3%B3mo-los-okrs-pueden-transformar-tu-trabajo-y-tu-vida-9601f123155c",
     "content": "¿Te pasó alguna vez que sentís que trabajás un montón, pero al final del día no sabés qué tanto avanzaste en lo que realmente importa?Es esa sensación...",
-    "image": "/posts/images/mide-lo-que-importa-c%C3%B3mo-los-okrs-pueden-transformar-tu-trabajo-y-tu-vida-9601f123155c.jpeg"
+    "image": "/posts/images/mide-lo-que-importa-como-los-okrs-pueden-transformar-tu-trabajo-y-tu-vida-9601f123155c.jpeg"
+  },
+  {
+    "title": "Vacaciones: mucho más que un simple descanso",
+    "date": "February 10, 2025",
+    "tags": [
+      "vacaciones",
+      "bienestar",
+      "productivity",
+      "worklife-balance"
+    ],
+    "link": "https://blog.nicomasnovo.com/vacaciones-mucho-m%C3%A1s-que-un-simple-descanso-f82c5d7fd60c",
+    "content": "¿Te pasó alguna vez de sentir culpa por tomarte vacaciones? ¿De pensar “uff, justo ahora que hay tanto para hacer”? Esa vocecita que nos dice que pode...",
+    "image": "/posts/images/vacaciones-mucho-mas-que-un-simple-descanso-f82c5d7fd60c.jpeg"
+  },
+  {
+    "title": "La Cultura del Feedback: Construyendo Vínculos de Confianza en las Organizaciones",
+    "date": "February 6, 2025",
+    "tags": [
+      "teamwork",
+      "organizational-culture",
+      "feedback",
+      "feedback-culture"
+    ],
+    "link": "https://blog.nicomasnovo.com/la-cultura-del-feedback-construyendo-v%C3%ADnculos-de-confianza-en-las-organizaciones-658823b55f3d",
+    "content": "La Cultura del Feedback: construyendo vínculos de confianza en las Organizaciones En toda organización moderna hay un elemento clave que suele pasar d...",
+    "image": "/posts/images/la-cultura-del-feedback-construyendo-vinculos-de-confianza-en-las-organizaciones-658823b55f3d.jpeg"
+  },
+  {
+    "title": "La Desmotivación en Ingeniería de Software: Un Problema Silencioso",
+    "date": "February 3, 2025",
+    "tags": [
+      "tech-culture",
+      "programming",
+      "developer-life",
+      "software-development"
+    ],
+    "link": "https://blog.nicomasnovo.com/la-desmotivaci%C3%B3n-en-ingenier%C3%ADa-de-software-un-problema-silencioso-e3e336533c18",
+    "content": "¿Te pasó alguna vez de sentarte frente a la computadora y quedarte mirando el código sin ganas de hacer nada? ¿O tal vez empezaste el día con toda la ...",
+    "image": "/posts/images/la-desmotivacion-en-ingenieria-de-software-un-problema-silencioso-e3e336533c18.jpeg"
+  },
+  {
+    "title": "El trabajo en equipo: Seamos sinceros, ¿qué tan importante es realmente?",
+    "date": "January 23, 2025",
+    "tags": [
+      "teamwork",
+      "team",
+      "burnout"
+    ],
+    "link": "https://blog.nicomasnovo.com/el-trabajo-en-equipo-seamos-sinceros-qu%C3%A9-tan-importante-es-realmente-1c7166c5002b",
+    "content": "Últimamente todo el mundo habla del trabajo en equipo como si fuera la octava maravilla del mundo. Y sí, está bueno y es necesario, pero seamos realis...",
+    "image": "/posts/images/el-trabajo-en-equipo-seamos-sinceros-que-tan-importante-es-realmente-1c7166c5002b.jpeg"
+  },
+  {
+    "title": "La presión oculta de ser Engineering Manager: Entre el código y la gente",
+    "date": "January 18, 2025",
+    "tags": [
+      "under-pressure",
+      "engineering-management",
+      "leads"
+    ],
+    "link": "https://blog.nicomasnovo.com/la-presi%C3%B3n-oculta-de-ser-engineering-manager-entre-el-c%C3%B3digo-y-la-gente-847eaed4f30b",
+    "content": "“Ahora vivís de reuniones, ¿no? Ya no trabajás como antes”, me dijo un excompañero el otro día, mientras yo malabareaba entre tres crisis simultáneas ...",
+    "image": "/posts/images/la-presion-oculta-de-ser-engineering-manager-entre-el-codigo-y-la-gente-847eaed4f30b.jpeg"
+  },
+  {
+    "title": "Rompiendo barreras invisibles: Conseguí tu primer trabajo o cambiá de empresa en ingeniería de…",
+    "date": "January 17, 2025",
+    "tags": [
+      "techo-de-cristal",
+      "software-engineering"
+    ],
+    "link": "https://blog.nicomasnovo.com/rompiendo-barreras-invisibles-consegu%C3%AD-tu-primer-trabajo-o-cambi%C3%A1-de-empresa-en-ingenier%C3%ADa-de-33c7a4c40d3f",
+    "content": "Rompiendo barreras invisibles: Conseguí tu primer trabajo o cambiá de empresa en ingeniería de software sin importar tu edad o género ¿Alguna vez sent...",
+    "image": "/posts/images/rompiendo-barreras-invisibles-consegui-tu-primer-trabajo-o-cambia-de-empresa-en-ingenieria-de-33c7a4c40d3f.jpeg"
+  },
+  {
+    "title": "El Futuro de la Agilidad: ¿Qué Sigue Después de Scrum y Kanban?",
+    "date": "January 16, 2025",
+    "tags": [
+      "agile-methodology",
+      "scrum",
+      "kanban",
+      "agile-development"
+    ],
+    "link": "https://blog.nicomasnovo.com/el-futuro-de-la-agilidad-qu%C3%A9-sigue-despu%C3%A9s-de-scrum-y-kanban-a6c57e8ff9e0",
+    "content": "A lo largo de mi carrera, he pasado por empresas que adoptaron diferentes enfoques ágiles: Scrum, Kanban, incluso Shape Up. Como profesional me certif...",
+    "image": "/posts/images/el-futuro-de-la-agilidad-que-sigue-despues-de-scrum-y-kanban-a6c57e8ff9e0.jpeg"
+  },
+  {
+    "title": "Reflexionando sobre el crecimiento profesional en Ingeniería de Software",
+    "date": "January 15, 2025",
+    "tags": [
+      "career-paths",
+      "software-engineering"
+    ],
+    "link": "https://blog.nicomasnovo.com/reflexionando-sobre-el-crecimiento-profesional-en-ingenier%C3%ADa-de-software-0c7617ebd19d",
+    "content": "Mi camino en la ingeniería de software ha estado lleno de desafíos y aprendizajes. Desde mis primeros pasos como desarrollador hasta llegar a ser Sr. ...",
+    "image": "/posts/images/reflexionando-sobre-el-crecimiento-profesional-en-ingenieria-de-software-0c7617ebd19d.jpeg"
+  },
+  {
+    "title": "El teletrabajo: ¿ha llegado realmente su fin?",
+    "date": "December 20, 2024",
+    "tags": [
+      "teletrabajo"
+    ],
+    "link": "https://blog.nicomasnovo.com/el-teletrabajo-ha-llegado-realmente-su-fin-2eaf4e623b19",
+    "content": "En los últimos meses, el debate sobre el teletrabajo volvió a tomar protagonismo. Empresas como Amazon, Google y tantas otras están empezando a exigir...",
+    "image": "/posts/images/el-teletrabajo-ha-llegado-realmente-su-fin-2eaf4e623b19.jpeg"
   }
 ]
