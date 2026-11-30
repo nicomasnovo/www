@@ -128,10 +128,11 @@ npm run build
 
 `npm run lint` formats and fixes in place.
 
-5. Deploy with Wrangler:
+5. Deploy:
 
-It's hosted on Cloudflare Pages, so you can deploy it with Wrangler.
-Make sure to update the `wrangler.toml` file with your own Cloudflare account details or configure on Cloudflare UI directly.
+It's a fully static site on Cloudflare Pages: Pages runs `npm run build` on every push to `master` and serves `dist/`.
+Don't add `@astrojs/cloudflare` back: it builds a Worker (`dist/client` + `dist/server`), which Pages doesn't serve.
+To deploy by hand: `npx wrangler pages deploy dist`.
 
 ## 📝 Blog Integration
 

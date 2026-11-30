@@ -19,7 +19,6 @@
     "lint:check": "prettier --check \"**/*.{js,cjs,mjs,ts,md,astro,vue,css,json,yml}\" && eslint ."
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.1",
     "@astrojs/vue": "^7.1.1",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.1",
