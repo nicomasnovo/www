@@ -1,59 +1,38 @@
 import type { APIRoute } from 'astro'
-import postsData from '@/data/posts-list.json'
+import { datasets, fail, json, serverError } from '@/lib/api'
 
 // Reads query parameters, so it must run on demand.
 export const prerender = false
 
-export const GET: APIRoute = async ({ url }) => {
+export const GET: APIRoute = ({ url }) => {
   const limit = url.searchParams.get('limit')
   const offset = url.searchParams.get('offset')
 
   try {
-    let filtered = postsData
+    let filtered = datasets.posts
 
     if (offset) {
-      const offsetNum = parseInt(offset, 10)
-      if (isNaN(offsetNum) || offsetNum < 0) {
-        return new Response(
-          JSON.stringify({ error: 'Invalid offset parameter' }),
-          { status: 400, headers: { 'Content-Type': 'application/json' } }
-        )
+      const from = Number.parseInt(offset, 10)
+      if (Number.isNaN(from) || from < 0) {
+        return fail(400, 'Invalid offset parameter')
       }
-      filtered = filtered.slice(offsetNum)
+      filtered = filtered.slice(from)
     }
 
     if (limit) {
-      const limitNum = parseInt(limit, 10)
-      if (isNaN(limitNum) || limitNum <= 0) {
-        return new Response(
-          JSON.stringify({ error: 'Invalid limit parameter' }),
-          { status: 400, headers: { 'Content-Type': 'application/json' } }
-        )
+      const take = Number.parseInt(limit, 10)
+      if (Number.isNaN(take) || take <= 0) {
+        return fail(400, 'Invalid limit parameter')
       }
-      filtered = filtered.slice(0, limitNum)
+      filtered = filtered.slice(0, take)
     }
 
-    return new Response(
-      JSON.stringify({
-        total: postsData.length,
-        count: filtered.length,
-        posts: filtered
-      }),
-      {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' }
-      }
-    )
+    return json({
+      total: datasets.posts.length,
+      count: filtered.length,
+      posts: filtered
+    })
   } catch (error) {
-    return new Response(
-      JSON.stringify({
-        error: 'Internal server error',
-        message: error instanceof Error ? error.message : 'Unknown error'
-      }),
-      {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' }
-      }
-    )
+    return serverError('GET /api/posts', error)
   }
 }
