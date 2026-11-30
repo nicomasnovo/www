@@ -31,7 +31,6 @@
 │   ├── components/
 │   │   ├── Home/                 # Hero & home page components
 │   │   │   ├── Astronauts.astro
-│   │   │   ├── Ball.astro
 │   │   │   ├── Description.astro
 │   │   │   ├── JobTitles.astro
 │   │   │   └── ScrollWatcher.astro
@@ -63,9 +62,10 @@
 │   ├── lib/
 │   ├── pages/
 │   ├── services/
-│   └── utils/
+│   └── styles/
 ├── public/
-├── .wrangler/
+├── scripts/                     # Medium posts generator
+├── tests/                       # Vitest suites
 ├── astro.config.mjs
 ├── package.json
 ├── tsconfig.json
@@ -117,7 +117,18 @@ npm install
 npm run dev
 ```
 
-4. Deploy with Wrangler:
+4. Check your changes (the same steps CI runs):
+
+```bash
+npm run check       # Astro / TypeScript type check
+npm run lint:check  # Prettier + ESLint, without rewriting files
+npm run test:run    # Vitest (npm test for watch mode, test:ui for the UI)
+npm run build
+```
+
+`npm run lint` formats and fixes in place.
+
+5. Deploy with Wrangler:
 
 It's hosted on Cloudflare Pages, so you can deploy it with Wrangler.
 Make sure to update the `wrangler.toml` file with your own Cloudflare account details or configure on Cloudflare UI directly.
@@ -127,15 +138,15 @@ Make sure to update the `wrangler.toml` file with your own Cloudflare account de
 The website integrates with Medium through an automated GitHub Actions workflow that:
 
 - Fetches latest posts from my Medium with a GH Action
-- Updates a local JSON file with post metadata and content
-- Downloads and processes post images into the appropriate asset folders
+- Merges them into `src/data/posts-list.json` by link: the RSS feed only carries the latest 10 posts, so older ones are kept rather than replaced
+- Downloads post images into `src/assets/posts/` with ASCII file names
 
 ## TODO list of things I still need to improve:
 
 - Add better documentation.
 - Add more CSS cheatsheets
 - Add versioning (currently 0.0.1)
-- Add testing (Vitest for Vue components, E2E tests)
+- Add E2E tests
 - Improve Medium integration with more metadata
 - Add search/filter functionality for resources
 - Add dark mode toggle
