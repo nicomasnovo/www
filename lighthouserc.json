@@ -10,7 +10,13 @@
           "throughputKbps": 10240,
           "cpuSlowdownMultiplier": 1
         }
-      }
+      },
+      "maxAutodiscoverUrls": 0,
+      "autodiscoverUrlBlocklist": [
+        "/404.html",
+        "/magic-8-ball/index.html",
+        "/space/index.html"
+      ]
     },
     "assert": {
       "assertions": {
