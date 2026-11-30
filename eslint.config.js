@@ -5,7 +5,7 @@ import vue from 'eslint-plugin-vue'
 import globals from 'globals'
 
 export default ts.config(
-  { ignores: ['dist/', '.astro/', '.wrangler/', 'node_modules/'] },
+  { ignores: ['dist/', '.astro/', '.wrangler/', 'node_modules/', 'coverage/'] },
 
   js.configs.recommended,
   ts.configs.recommended,

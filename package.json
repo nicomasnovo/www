@@ -11,7 +11,12 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "lint": "prettier --write \"**/*.{js,cjs,mjs,ts,md,astro,vue,css,json,yml}\" && eslint --fix ."
+    "lint": "prettier --write \"**/*.{js,cjs,mjs,ts,md,astro,vue,css,json,yml}\" && eslint --fix .",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint:check": "prettier --check \"**/*.{js,cjs,mjs,ts,md,astro,vue,css,json,yml}\" && eslint ."
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.1",
@@ -24,18 +29,31 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.11",
+    "@astrojs/sitemap": "^3.7.4",
     "@eslint/js": "^10.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/user-event": "^14.6.13",
+    "@testing-library/vue": "^8.1.0",
     "@types/three": "^0.186.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/ui": "^5.0.5",
+    "@vue/test-utils": "^2.5.1",
     "eslint": "^10.13.0",
     "eslint-plugin-astro": "^3.2.1",
     "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "eslint-plugin-vue": "^10.11.1",
     "globals": "^17.13.0",
+    "happy-dom": "^21.0.4",
     "prettier": "^3.9.10",
     "prettier-config-standard": "^7.0.0",
     "prettier-plugin-astro": "^1.1.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.72.0",
+    "vitest": "^5.0.5",
     "wrangler": "^4.151.3"
+  },
+  "overrides": {
+    "minimatch": "^11.0.1"
   }
 }
