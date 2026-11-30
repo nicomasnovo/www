@@ -12,22 +12,26 @@ interface Props {
 }
 const { title, img, current, date, description, country } = Astro.props
 
-let images
-if (img) {
-  images = import.meta.glob<{ default: ImageMetadata }>(
-    '/src/assets/companies/*.{jpeg,jpg,png,gif}'
+// Import all company images statically at build time
+const companyImages = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/companies/*.{jpeg,jpg,png,gif}',
+  { eager: true }
+)
+
+// Get the image or throw error if specified but not found
+const image = img && companyImages[img] ? companyImages[img].default : null
+
+if (img && !image) {
+  throw new Error(
+    `"${img}" does not exist in glob: "/src/assets/companies/*.{jpeg,jpg,png,gif}"`
   )
-  if (!images[img])
-    throw new Error(
-      `"${img}" does not exist in glob: "/src/assets/companies/*.{jpeg,jpg,png,gif}"`
-    )
 }
 ---
 
-{img && images ? (
+{img && image ? (
   <div class='my-2'>
     <span class='overflow-hidden absolute flex items-center justify-center w-12 h-12 bg-blue-100 rounded-full -inset-s-6 ring-white dark:ring-gray-900 dark:bg-blue-900'>
-      <Image src={images[img]()} alt='title' width='50' height='50' />
+      <Image src={image} alt={title} width='50' height='50' />
     </span>
     <h3 class='flex items-center mb-1 text-xl font-bold text-gray-900 dark:text-white'>
       {title}

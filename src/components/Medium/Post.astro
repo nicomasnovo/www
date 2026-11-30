@@ -6,21 +6,30 @@ import { Image } from 'astro:assets'
 type Props = Post
 
 const { title, date, tags, link, content, image } = Astro.props
-const imagePath = image ? `/src/assets/posts/${image.split('/').pop()}` : ''
-const images = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/posts/*.{jpeg,jpg,png,gif}'
+
+// Import all post images statically at build time
+const postImages = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/posts/*.{jpeg,jpg,png,gif}',
+  { eager: true }
 )
-if (!images[imagePath])
+
+// Extract the filename from the image path
+const imagePath = image ? `/src/assets/posts/${image.split('/').pop()}` : ''
+const postImage =
+  imagePath && postImages[imagePath] ? postImages[imagePath].default : null
+
+if (image && !postImage) {
   throw new Error(
     `"${imagePath}" does not exist in glob: "src/assets/posts/*.{jpeg,jpg,png,gif}"`
   )
+}
 ---
 
 <a href={link} target='_blank'>
   <article class='bg-slate-800 md:bg-transparent hover:text-white mb-8 p-4 rounded-2xl hover:shadow-lg container text-gray-200 md:grid md:grid-flow-col gap-4 hover:bg-slate-800 transition-all'>
-    {image && (
+    {postImage && (
       <Image
-        src={images[imagePath]()}
+        src={postImage}
         alt={title}
         class='md:aspect-square object-cover overflow-hidden rounded-lg col-span-1 h-42 mb-4 md:m-auto md:h-auto object-top md:object-center'
       />

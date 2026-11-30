@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
+import placeholder from '@/assets/placeholder.jpg'
+
 interface Props {
   imagePath: string
   altText: string
@@ -8,17 +10,14 @@ interface Props {
 
 const { imagePath, altText } = Astro.props
 
-let image: ImageMetadata
-
-const images = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/books/*.{jpeg,jpg,png,gif}'
+// Import all book images statically at build time
+const bookImages = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/books/*.{jpeg,jpg,png,gif}',
+  { eager: true }
 )
 
-if (images[imagePath]) {
-  image = (await images[imagePath]()).default
-} else {
-  image = (await import('@/assets/placeholder.jpg')).default
-}
+// Get the image, or use placeholder if not found
+const image = bookImages[imagePath]?.default || placeholder
 ---
 
 <Image
