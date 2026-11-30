@@ -1,8 +1,5 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-# API endpoints are not for indexing
-Disallow: /api/
-
 # Pages that are not meant to be indexed
 Disallow: /404
 Disallow: /magic-8-ball
