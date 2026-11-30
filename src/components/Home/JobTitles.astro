@@ -3,7 +3,10 @@ const { pathname } = Astro.url
 ---
 
 <h2 class='text-2xl md:text-4xl font-bold md:font-semibold type bg-black/25 py-2 pl-6 pr-4 md:pl-4 rounded-xl'>
-  <span></span>
+  <!-- The typewriter rewrites the visible text letter by letter forever, so
+       screen readers get a fixed title instead of a live region. -->
+  <span class='sr-only'>Software Engineer</span>
+  <span aria-hidden='true'></span>
 </h2>
 
 <style>
@@ -48,7 +51,7 @@ const { pathname } = Astro.url
 
   const typingSpeed = 100
   const pauseBetween = 1000
-  const displayElement = document.querySelector('.type span')
+  const displayElement = document.querySelector('.type span[aria-hidden]')
 
   let stringIndex = 0
   let charIndex = 0
